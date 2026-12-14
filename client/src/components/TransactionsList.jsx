@@ -23,6 +23,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import CategoryBreakdown from "@/components/CategoryBreakdown";
 import TransactionSummary from "@/components/TransactionSummary";
+import DailySpendingChart from "@/components/DailySpendingChart";
 
 const formatCurrency = (amount) => {
   return new Intl.NumberFormat("en-US", {
@@ -493,6 +494,7 @@ const TransactionsList = () => {
           onPeriodChange={handlePeriodChange}
         />
         <TransactionSummary filters={filters} periodLabel={periodRange.label} />
+        <DailySpendingChart filters={filters} periodLabel={periodRange.label} />
         <CategoryBreakdown filters={filters} periodLabel={periodRange.label} />
         <Card className="border-0 shadow-sm">
           <CardHeader>
@@ -520,6 +522,7 @@ const TransactionsList = () => {
           onPeriodChange={handlePeriodChange}
         />
         <TransactionSummary filters={filters} periodLabel={periodRange.label} />
+        <DailySpendingChart filters={filters} periodLabel={periodRange.label} />
         <CategoryBreakdown filters={filters} periodLabel={periodRange.label} />
         <Card className="border-0 shadow-sm">
           <CardHeader>
@@ -554,6 +557,7 @@ const TransactionsList = () => {
           onPeriodChange={handlePeriodChange}
         />
         <TransactionSummary filters={filters} periodLabel={periodRange.label} />
+        <DailySpendingChart filters={filters} periodLabel={periodRange.label} />
         <CategoryBreakdown filters={filters} periodLabel={periodRange.label} />
         <Card className="border-0 shadow-sm">
           <CardHeader>
@@ -615,6 +619,7 @@ const TransactionsList = () => {
         onPeriodChange={handlePeriodChange}
       />
       <TransactionSummary filters={filters} periodLabel={periodRange.label} />
+      <DailySpendingChart filters={filters} periodLabel={periodRange.label} />
       <CategoryBreakdown filters={filters} periodLabel={periodRange.label} />
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-xl font-semibold text-slate-900">

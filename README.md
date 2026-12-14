@@ -81,3 +81,17 @@ To get a local copy up and running, follow these simple steps.
    npm run dev
    ```
 6. Open your browser and navigate to `http://localhost:5173` to see the app in action!
+
+## Testing
+
+Run both test suites from the project root:
+
+```sh
+npm --prefix client test
+npm --prefix server test
+```
+
+Use `npm --prefix client run test:watch` or `npm --prefix server run test:watch` during development.
+
+- The frontend uses Vitest, jsdom, and React Testing Library for components and navigation, plus unit tests for sessions and API behavior.
+- The backend uses Vitest and Supertest against the Express app, exercising routing, JWT authentication, validation, and response handling. Database methods are mocked, so tests do not connect to MongoDB or start the normal server. Live database integration is not covered by these tests.

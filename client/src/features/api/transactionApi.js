@@ -59,6 +59,16 @@ export const transactionApi = createApi({
       },
       providesTags: ["Transaction"],
     }),
+    getDailySpending: builder.query({
+      query: ({ startDate, endDate } = {}) => {
+        const params = new URLSearchParams();
+        if (startDate) params.set("startDate", startDate);
+        if (endDate) params.set("endDate", endDate);
+        const queryString = params.toString();
+        return `/transactions/daily-spending${queryString ? `?${queryString}` : ""}`;
+      },
+      providesTags: ["Transaction"],
+    }),
     deleteTransaction: builder.mutation({
       query: (id) => ({
         url: `/transactions/${id}`,
@@ -84,6 +94,7 @@ export const transactionApi = createApi({
 export const {
   useCreateTransactionMutation,
   useGetCategoryBreakdownQuery,
+  useGetDailySpendingQuery,
   useGetTransactionsQuery,
   useGetSummaryQuery,
   useDeleteTransactionMutation,

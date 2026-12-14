@@ -3,6 +3,7 @@ import {
   createTransaction,
   deleteTransaction,
   getCategoryBreakdown,
+  getDailySpending,
   getSummary,
   getTransactionById,
   getTransactions,
@@ -21,6 +22,7 @@ router.get("/", requireAuth, getTransactions);
 router.get("/summary", requireAuth, getSummary);
 
 router.get("/category-breakdown", requireAuth, getCategoryBreakdown);
+router.get("/daily-spending", requireAuth, getDailySpending);
 
 // Create a transaction (protected)
 router.post(

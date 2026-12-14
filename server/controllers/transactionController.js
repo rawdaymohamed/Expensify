@@ -1,4 +1,5 @@
 import Transaction from "../models/Transaction.js";
+import { fillDailySpending, parseSpendingRange } from "../utils/dailySpending.js";
 
 const buildDateFilter = ({ startDate, endDate }) => {
   const dateFilter = {};
@@ -13,7 +14,7 @@ const buildDateFilter = ({ startDate, endDate }) => {
   if (endDate) {
     const end = new Date(endDate);
     if (!Number.isNaN(end.getTime())) {
-      end.setHours(23, 59, 59, 999);
+      end.setUTCHours(23, 59, 59, 999);
       dateFilter.$lte = end;
     }
   }
@@ -267,6 +268,41 @@ export const getCategoryBreakdown = async (req, res) => {
   }
 };
 
+export const getDailySpending = async (req, res) => {
+  const userId = req.user && (req.user._id || req.user.id);
+  if (!userId) return res.status(401).json({ message: "Not authorized" });
+
+  let range;
+  try {
+    range = parseSpendingRange(req.query);
+  } catch (error) {
+    return res.status(400).json({ message: error.message });
+  }
+
+  try {
+    const match = { user: userId, type: "expense" };
+    const dateFilter = buildDateFilter(range);
+    if (dateFilter) match.date = dateFilter;
+
+    const days = await Transaction.aggregate([
+      { $match: match },
+      {
+        $group: {
+          _id: { $dateToString: { format: "%Y-%m-%d", date: "$date", timezone: "UTC" } },
+          totalAmount: { $sum: "$amount" },
+        },
+      },
+      { $sort: { _id: 1 } },
+      { $project: { _id: 0, date: "$_id", totalAmount: 1 } },
+    ]);
+
+    return res.status(200).json(fillDailySpending(days, range));
+  } catch (error) {
+    console.error("Error fetching daily spending:", error);
+    return res.status(500).json({ message: "Server error" });
+  }
+};
+
 export default {
   createTransaction,
   getTransactions,
@@ -275,4 +311,5 @@ export default {
   getTransactionById,
   getSummary,
   getCategoryBreakdown,
+  getDailySpending,
 };
