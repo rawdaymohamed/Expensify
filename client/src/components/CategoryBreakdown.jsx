@@ -1,4 +1,4 @@
-import React from "react";
+import { useId } from "react";
 import { Receipt } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -27,22 +27,23 @@ const CategoryBreakdownSkeleton = () => (
 );
 
 const CategoryBreakdown = ({ filters, periodLabel = "All-time" }) => {
-  const { data, isLoading, isError, refetch } =
+  const { currentData, isFetching, isError, refetch } =
     useGetCategoryBreakdownQuery(filters);
+  const titleId = useId();
 
-  const categories = data?.breakdown || [];
-  const totalExpense = Number(data?.totalExpense) || 0;
+  const categories = currentData?.breakdown || [];
+  const totalExpense = Number(currentData?.totalExpense) || 0;
 
   return (
-    <Card className="mb-4">
+    <Card className="min-w-0 rounded-2xl bg-white py-5 ring-slate-200" aria-labelledby={titleId}>
       <CardHeader>
-        <CardTitle className="text-lg">Spending by category</CardTitle>
+        <CardTitle id={titleId} className="text-lg">Spending by category</CardTitle>
         <p className="text-sm text-slate-500">
           Expense categories for {periodLabel.toLowerCase()}.
         </p>
       </CardHeader>
-      <CardContent>
-        {isLoading ? (
+      <CardContent aria-busy={isFetching}>
+        {isFetching && !currentData ? (
           <CategoryBreakdownSkeleton />
         ) : isError ? (
           <div className="flex flex-col items-start gap-3">
@@ -86,7 +87,7 @@ const CategoryBreakdown = ({ filters, periodLabel = "All-time" }) => {
                         {percentage}% of expenses
                       </p>
                     </div>
-                    <p className="shrink-0 text-sm font-semibold text-slate-900">
+                    <p className="shrink-0 text-sm font-semibold text-slate-900 tabular-nums">
                       {formatCurrency(totalAmount)}
                     </p>
                   </div>
@@ -99,7 +100,7 @@ const CategoryBreakdown = ({ filters, periodLabel = "All-time" }) => {
                     aria-label={`${item.category}: ${percentage}% of expenses`}
                   >
                     <div
-                      className="h-full rounded-full bg-slate-900"
+                      className="h-full rounded-full bg-teal-700"
                       style={{ width: `${barWidth}%` }}
                     />
                   </div>

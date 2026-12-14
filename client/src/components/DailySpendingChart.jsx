@@ -132,7 +132,7 @@ const DailySpendingChart = ({ filters, periodLabel = "All-time" }) => {
   const hasSpending = currentData?.dailySpending?.length > 0 && currentData.totalExpense > 0;
 
   return (
-    <Card className="mb-4" aria-labelledby={titleId}>
+    <Card className="min-w-0 rounded-2xl bg-white py-5 ring-slate-200" aria-labelledby={titleId}>
       <CardHeader>
         <CardTitle id={titleId} className="flex items-center gap-2 text-lg"><ChartLine className="h-4 w-4 text-teal-700" aria-hidden="true" />Daily spending</CardTitle>
         <p className="text-sm text-slate-500">{periodLabel} expenses, one day at a time.</p>
