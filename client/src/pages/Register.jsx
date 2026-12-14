@@ -1,5 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { signedIn } from "../features/auth/authSlice.js";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
@@ -15,6 +17,8 @@ import { registerSchema } from "../validations/authSchema";
 
 const Register = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const token = useSelector((state) => state.auth.token);
   const nameErrorId = "register-name-error";
   const emailErrorId = "register-email-error";
   const passwordErrorId = "register-password-error";
@@ -23,12 +27,10 @@ const Register = () => {
   const formErrorId = "register-form-error";
 
   useEffect(() => {
-    const token =
-      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     if (token) {
       navigate("/");
     }
-  }, [navigate]);
+  }, [token, navigate]);
 
   const [registerUser, { isLoading, error }] = useRegisterMutation();
 
@@ -49,13 +51,7 @@ const Register = () => {
   const onSubmit = async (data) => {
     try {
       const response = await registerUser(data).unwrap();
-      // Save JWT and user info to localStorage
-      if (response?.token) {
-        localStorage.setItem("token", response.token);
-      }
-      if (response?.user) {
-        localStorage.setItem("user", JSON.stringify(response.user));
-      }
+      if (response?.token) dispatch(signedIn(response));
 
       reset();
       navigate("/");

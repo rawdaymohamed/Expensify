@@ -1,4 +1,6 @@
 import React from "react";
+import { useDispatch } from "react-redux";
+import { signedOut } from "../features/auth/authSlice.js";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LogOut, Plus, Wallet } from "lucide-react";
@@ -6,12 +8,12 @@ import TransactionsList from "@/components/TransactionsList";
 
 const Home = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleLogout = React.useCallback(() => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login");
-  }, [navigate]);
+    dispatch(signedOut());
+    navigate("/login", { replace: true });
+  }, [dispatch, navigate]);
   return (
     <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 lg:px-8">

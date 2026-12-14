@@ -2,6 +2,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { signedIn } from "../features/auth/authSlice.js";
 import { Loader2 } from "lucide-react";
 
 import AuthLayout from "@/components/AuthLayout";
@@ -15,15 +17,15 @@ import { loginSchema } from "../validations/authSchema";
 
 const Login = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const token = useSelector((state) => state.auth.token);
   const emailErrorId = "login-email-error";
   const passwordErrorId = "login-password-error";
   const formErrorId = "login-form-error";
 
   useEffect(() => {
-    const token =
-      typeof window !== "undefined" ? localStorage.getItem("token") : null;
-    if (token) navigate("/");
-  }, [navigate]);
+    if (token) navigate("/", { replace: true });
+  }, [token, navigate]);
 
   const [loginUser, { isLoading, error }] = useLoginMutation();
 
@@ -44,9 +46,7 @@ const Login = () => {
     try {
       const response = await loginUser(data).unwrap();
 
-      if (response?.token) localStorage.setItem("token", response.token);
-      if (response?.user)
-        localStorage.setItem("user", JSON.stringify(response.user));
+      if (response?.token) dispatch(signedIn(response));
 
       reset();
       navigate("/");
