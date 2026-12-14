@@ -5,6 +5,9 @@ import mongoose from "mongoose";
 import app from "../app.js";
 import User from "../models/User.js";
 import Transaction from "../models/Transaction.js";
+import connectDB from "../config/db.js";
+
+vi.mock("../config/db.js", () => ({ default: vi.fn() }));
 
 const endpoint = "/api/transactions/daily-spending";
 const jwtSecret = "daily-spending-test-secret";
@@ -14,6 +17,7 @@ let aggregate;
 let findUser;
 
 beforeEach(() => {
+  vi.mocked(connectDB).mockResolvedValue({});
   vi.stubEnv("JWT_SECRET", jwtSecret);
   userId = new mongoose.Types.ObjectId();
   token = jwt.sign({ id: userId.toString() }, jwtSecret, { expiresIn: "1h" });
