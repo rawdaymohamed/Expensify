@@ -4,12 +4,13 @@ import Login from "./pages/Login";
 import Home from "./pages/Home";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AddTransaction from "./pages/AddTransaction";
-import { Toaster } from "sonner";
+import { Toaster } from "./components/ui/sonner";
+import ThemeProvider from "./components/ThemeProvider";
 import UpdateTransaction from "./pages/UpdateTransaction";
 
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <Routes>
         <Route
           path="/"
@@ -39,7 +40,7 @@ function App() {
         <Route path="/register" element={<Register />} />
       </Routes>
       <Toaster />
-    </>
+    </ThemeProvider>
   );
 }
 

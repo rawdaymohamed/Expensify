@@ -6,4 +6,6 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   localStorage.clear();
+  document.documentElement.classList.remove("light", "dark");
+  document.documentElement.style.removeProperty("color-scheme");
 });

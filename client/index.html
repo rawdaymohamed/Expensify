@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script id="theme-init">
+      // Apply the saved theme before the app renders to avoid a light flash.
+      let preferredTheme;
+      try {
+        preferredTheme = localStorage.getItem("expensify-theme");
+      } catch {
+        // System preference still works when browser storage is unavailable.
+      }
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const dark = preferredTheme === "dark" || (preferredTheme !== "light" && systemDark);
+      document.documentElement.classList.add(dark ? "dark" : "light");
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    </script>
     <title>Expensify</title>
   </head>
   <body>

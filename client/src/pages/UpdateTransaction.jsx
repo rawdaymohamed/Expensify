@@ -2,10 +2,11 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, useParams } from "react-router-dom";
-import { CalendarIcon, ArrowLeft } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import TransactionPageHeader from "@/components/TransactionPageHeader";
 import {
   Card,
   CardContent,
@@ -34,13 +35,13 @@ const categoryOptions = [
 
 const typeButtonStyles = {
   expense: {
-    active: "bg-red-50 text-red-700 hover:bg-red-50 hover:text-red-700",
-    inactive: "text-slate-500 hover:text-slate-900",
+    active: "bg-secondary text-secondary-foreground hover:bg-secondary hover:text-secondary-foreground",
+    inactive: "text-muted-foreground hover:text-foreground",
   },
   income: {
     active:
-      "bg-green-50 text-green-700 hover:bg-green-50 hover:text-green-700",
-    inactive: "text-slate-500 hover:text-slate-900",
+      "bg-success-muted text-success hover:bg-success-muted hover:text-success",
+    inactive: "text-muted-foreground hover:text-foreground",
   },
 };
 
@@ -117,18 +118,19 @@ const UpdateTransaction = () => {
 
   if (isFetching) {
     return (
-      <main className="min-h-screen bg-muted/30 px-4 py-6 sm:py-10">
+      <main className="min-h-screen bg-background px-4 py-6 sm:py-10">
         <div className="mx-auto w-full max-w-md">
+          <TransactionPageHeader />
           <Card className="border-none shadow-sm sm:border sm:shadow-md">
             <CardHeader className="space-y-1">
-              <div className="h-7 w-40 animate-pulse rounded bg-slate-100" />
-              <div className="h-4 w-56 animate-pulse rounded bg-slate-100" />
+              <div className="h-7 w-40 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-56 animate-pulse rounded bg-muted" />
             </CardHeader>
             <CardContent className="space-y-5">
-              <div className="h-11 w-full animate-pulse rounded-lg bg-slate-100" />
-              <div className="h-10 w-full animate-pulse rounded-lg bg-slate-100" />
-              <div className="h-10 w-full animate-pulse rounded-lg bg-slate-100" />
-              <div className="h-24 w-full animate-pulse rounded-lg bg-slate-100" />
+              <div className="h-11 w-full animate-pulse rounded-lg bg-muted" />
+              <div className="h-10 w-full animate-pulse rounded-lg bg-muted" />
+              <div className="h-10 w-full animate-pulse rounded-lg bg-muted" />
+              <div className="h-24 w-full animate-pulse rounded-lg bg-muted" />
             </CardContent>
           </Card>
         </div>
@@ -138,20 +140,13 @@ const UpdateTransaction = () => {
 
   if (isError) {
     return (
-      <main className="min-h-screen bg-muted/30 px-4 py-6 sm:py-10">
+      <main className="min-h-screen bg-background px-4 py-6 sm:py-10">
         <div className="mx-auto w-full max-w-md">
-          <Button
-            variant="ghost"
-            onClick={() => navigate("/")}
-            className="mb-4 flex items-center gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </Button>
+          <TransactionPageHeader />
 
           <Card className="border-none shadow-sm sm:border sm:shadow-md">
             <CardContent className="flex flex-col items-start gap-3 py-10">
-              <p className="text-sm text-red-500">
+              <p className="text-sm text-destructive">
                 {fetchError?.data?.message || "Failed to load transaction"}
               </p>
               <Button variant="outline" size="sm" onClick={refetch}>
@@ -165,18 +160,9 @@ const UpdateTransaction = () => {
   }
 
   return (
-    <main className="min-h-screen bg-muted/30 px-4 py-6 sm:py-10">
+    <main className="min-h-screen bg-background px-4 py-6 sm:py-10">
       <div className="mx-auto w-full max-w-md">
-        <div className="mb-4">
-          <Button
-            variant="ghost"
-            onClick={() => navigate("/")}
-            className="flex items-center gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </Button>
-        </div>
+        <TransactionPageHeader />
 
         <Card className="border-none shadow-sm sm:border sm:shadow-md">
           <CardHeader className="space-y-1">
@@ -191,7 +177,7 @@ const UpdateTransaction = () => {
               <div className="space-y-2">
                 <Label htmlFor="amount">Amount</Label>
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-500">
+                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-muted-foreground">
                     $
                   </span>
                   <Input
@@ -210,7 +196,7 @@ const UpdateTransaction = () => {
                   />
                 </div>
                 {errors.amount && (
-                  <p id={amountErrorId} className="text-sm text-red-500">
+                  <p id={amountErrorId} className="text-sm text-destructive">
                     {errors.amount.message}
                   </p>
                 )}
@@ -241,14 +227,14 @@ const UpdateTransaction = () => {
                         selectedType === type
                           ? typeButtonStyles[type].active
                           : typeButtonStyles[type].inactive
-                      } focus-visible:ring-slate-300`}
+                      } focus-visible:ring-ring`}
                     >
                       {type}
                     </Button>
                   ))}
                 </div>
                 {errors.type && (
-                  <p id={typeErrorId} className="text-sm text-red-500">
+                  <p id={typeErrorId} className="text-sm text-destructive">
                     {errors.type.message}
                   </p>
                 )}
@@ -282,14 +268,14 @@ const UpdateTransaction = () => {
                         })
                       }
                       aria-pressed={selectedCategory === category}
-                      className="rounded-lg focus-visible:ring-slate-300"
+                      className="rounded-lg focus-visible:ring-ring"
                     >
                       {category}
                     </Button>
                   ))}
                 </div>
                 {errors.category && (
-                  <p id={categoryErrorId} className="text-sm text-red-500">
+                  <p id={categoryErrorId} className="text-sm text-destructive">
                     {errors.category.message}
                   </p>
                 )}
@@ -308,34 +294,34 @@ const UpdateTransaction = () => {
                   <CalendarIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 </div>
                 {errors.date && (
-                  <p id={dateErrorId} className="text-sm text-red-500">
+                  <p id={dateErrorId} className="text-sm text-destructive">
                     {errors.date.message}
                   </p>
                 )}
               </div>
 
               <div className="space-y-2 pt-1">
-                <Label htmlFor="note" className="text-slate-500">
+                <Label htmlFor="note" className="text-muted-foreground">
                   Note <span className="font-normal">(optional)</span>
                 </Label>
                 <Textarea
                   id="note"
                   placeholder="Optional note"
                   rows={3}
-                  className="bg-slate-50 text-sm"
+                  className="bg-muted/50 text-sm"
                   aria-invalid={Boolean(errors.note)}
                   aria-describedby={errors.note ? noteErrorId : undefined}
                   {...register("note")}
                 />
                 {errors.note && (
-                  <p id={noteErrorId} className="text-sm text-red-500">
+                  <p id={noteErrorId} className="text-sm text-destructive">
                     {errors.note.message}
                   </p>
                 )}
               </div>
 
               {updateError && (
-                <p id={formErrorId} className="text-sm text-red-500">
+                <p id={formErrorId} className="text-sm text-destructive">
                   {updateError?.data?.message || "Something went wrong"}
                 </p>
               )}

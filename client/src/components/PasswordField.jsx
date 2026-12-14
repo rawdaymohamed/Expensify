@@ -37,7 +37,7 @@ const PasswordField = React.forwardRef(
           tabIndex={0}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => setIsVisible((current) => !current)}
-          className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md p-0 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-slate-300 active:translate-y-[-50%]"
+          className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md p-0 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring active:translate-y-[-50%]"
           aria-label={isVisible ? `Hide ${toggleLabel}` : `Show ${toggleLabel}`}
         >
           <Icon className="h-4 w-4" aria-hidden="true" />

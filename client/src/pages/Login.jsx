@@ -87,7 +87,7 @@ const Login = () => {
             {...register("email")}
           />
           {errors.email && (
-            <p id={emailErrorId} className="text-sm text-red-500">
+            <p id={emailErrorId} className="text-sm text-destructive">
               {errors.email.message}
             </p>
           )}
@@ -105,7 +105,7 @@ const Login = () => {
             {...register("password")}
           />
           {errors.password && (
-            <p id={passwordErrorId} className="text-sm text-red-500">
+            <p id={passwordErrorId} className="text-sm text-destructive">
               {errors.password.message}
             </p>
           )}
@@ -114,7 +114,7 @@ const Login = () => {
         {error && (
           <div
             id={formErrorId}
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="rounded-lg border border-destructive/20 bg-destructive-muted px-3 py-2 text-sm text-destructive"
             role="alert"
           >
             {error?.data?.message || "We could not sign you in. Try again."}

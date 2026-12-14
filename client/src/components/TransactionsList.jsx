@@ -20,8 +20,8 @@ const formatDate = (date) => new Date(date).toLocaleDateString("en-US", {
 });
 
 const typeMeta = {
-  income: { label: "Income", amountClass: "text-teal-700", sign: "+" },
-  expense: { label: "Expense", amountClass: "text-slate-900", sign: "-" },
+  income: { label: "Income", amountClass: "text-success", sign: "+" },
+  expense: { label: "Expense", amountClass: "text-foreground", sign: "-" },
 };
 const categoryIcons = { Food: Utensils, Transport: Car, Rent: House, Salary: Banknote, Shopping: ShoppingBag, Bills: Receipt };
 
@@ -39,13 +39,13 @@ const TransactionFilters = ({
 }) => (
   <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
     <div className="relative">
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <Input
         type="search"
         value={searchTerm}
         onChange={(event) => onSearchChange(event.target.value)}
         placeholder="Search category or note"
-        className="h-11 rounded-xl border-slate-200 pl-9"
+        className="h-11 rounded-xl border-border pl-9"
         aria-label="Search transactions by category or note"
       />
     </div>
@@ -64,8 +64,8 @@ const TransactionFilters = ({
           aria-pressed={selectedType === option.value}
           className={`h-9 rounded-lg ${
             selectedType === option.value
-              ? "bg-slate-100 text-slate-950 hover:bg-slate-100"
-              : "text-slate-500 hover:text-slate-900"
+              ? "bg-muted text-foreground hover:bg-muted"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
           {option.label}
@@ -91,7 +91,7 @@ const PaginationControls = ({ page, pages, onPageChange }) => {
         Previous
       </Button>
 
-      <div className="text-sm text-slate-600">
+      <div className="text-sm text-muted-foreground">
         Page <span className="font-semibold">{page}</span> of{" "}
         <span className="font-semibold">{pages}</span>
       </div>
@@ -111,12 +111,12 @@ const PaginationControls = ({ page, pages, onPageChange }) => {
 };
 
 const TransactionListSkeleton = () => (
-  <div role="status" aria-label="Loading transactions" className="divide-y divide-slate-100">
+  <div role="status" aria-label="Loading transactions" className="divide-y divide-border/60">
     {Array.from({ length: 3 }, (_, index) => (
       <div key={index} className="flex animate-pulse items-center gap-3 py-4">
-        <div className="h-9 w-9 rounded-xl bg-slate-100" />
-        <div className="flex-1 space-y-2"><div className="h-4 w-24 rounded bg-slate-100" /><div className="h-3 w-32 rounded bg-slate-100" /></div>
-        <div className="h-5 w-20 rounded bg-slate-100" />
+        <div className="h-9 w-9 rounded-xl bg-muted" />
+        <div className="flex-1 space-y-2"><div className="h-4 w-24 rounded bg-muted" /><div className="h-3 w-32 rounded bg-muted" /></div>
+        <div className="h-5 w-20 rounded bg-muted" />
       </div>
     ))}
   </div>
@@ -147,7 +147,7 @@ const DeleteConfirmationModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-overlay px-4"
       role="presentation"
       onMouseDown={onCancel}
     >
@@ -156,27 +156,27 @@ const DeleteConfirmationModal = ({
         aria-modal="true"
         aria-labelledby="delete-transaction-title"
         aria-describedby="delete-transaction-description"
-        className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-5 shadow-xl"
+        className="w-full max-w-sm rounded-xl border border-border bg-card p-5 shadow-xl"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-destructive-muted text-destructive">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <h3
               id="delete-transaction-title"
-              className="text-lg font-semibold text-slate-950"
+              className="text-lg font-semibold text-foreground"
             >
               Delete transaction?
             </h3>
             <p
               id="delete-transaction-description"
-              className="mt-2 text-sm leading-6 text-slate-500"
+              className="mt-2 text-sm leading-6 text-muted-foreground"
             >
               This will permanently delete the {transaction.category}{" "}
               {meta.label.toLowerCase()} for{" "}
-              <span className="font-medium text-slate-700">
+              <span className="font-medium text-foreground">
                 {formatCurrency(transaction.amount)}
               </span>
               .
@@ -217,29 +217,29 @@ const TransactionItem = ({ transaction, onDelete, isDeleting }) => {
 
   return (
     <li aria-label={`${transaction.category} ${meta.label.toLowerCase()} transaction`} className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto_2.5rem] items-center gap-2 py-4 sm:gap-4">
-      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${transaction.type === "income" ? "bg-teal-50 text-teal-700" : "bg-slate-100 text-slate-500"}`}>
+      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${transaction.type === "income" ? "bg-success-muted text-success" : "bg-muted text-muted-foreground"}`}>
         <Icon className="h-4 w-4" aria-hidden="true" />
       </div>
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-slate-900">{transaction.category}</p>
-        <p className="mt-1 text-xs text-slate-500"><span>{meta.label}</span> · <time dateTime={transaction.date}>{formatDate(transaction.date)}</time></p>
-        {transaction.note && <p className="mt-1 truncate text-xs text-slate-500">{transaction.note}</p>}
+        <p className="truncate text-sm font-medium text-foreground">{transaction.category}</p>
+        <p className="mt-1 text-xs text-muted-foreground"><span>{meta.label}</span> · <time dateTime={transaction.date}>{formatDate(transaction.date)}</time></p>
+        {transaction.note && <p className="mt-1 truncate text-xs text-muted-foreground">{transaction.note}</p>}
       </div>
       <p className={`max-w-32 break-words text-right text-sm font-semibold tabular-nums sm:max-w-none ${meta.amountClass}`} aria-label={`${meta.label} amount ${formatCurrency(transaction.amount)}`}>
         {meta.sign}{formatCurrency(transaction.amount)}
       </p>
       <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
-          <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-500" disabled={isDeleting} aria-label={`Actions for ${transaction.category} transaction`}>
+          <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground" disabled={isDeleting} aria-label={`Actions for ${transaction.category} transaction`}>
             <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
-          <DropdownMenu.Content align="end" sideOffset={4} className="z-50 min-w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
-            <DropdownMenu.Item onSelect={() => navigate(`/update-transaction/${transaction._id}`)} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-slate-700 outline-none data-highlighted:bg-slate-100">
+          <DropdownMenu.Content align="end" sideOffset={4} className="z-50 min-w-44 rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg">
+            <DropdownMenu.Item onSelect={() => navigate(`/update-transaction/${transaction._id}`)} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-foreground outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground">
               <Edit className="h-4 w-4" aria-hidden="true" />Edit transaction
             </DropdownMenu.Item>
-            <DropdownMenu.Item onSelect={() => onDelete(transaction)} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-red-600 outline-none data-highlighted:bg-red-50">
+            <DropdownMenu.Item onSelect={() => onDelete(transaction)} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-destructive outline-none data-highlighted:bg-destructive-muted">
               <Trash2 className="h-4 w-4" aria-hidden="true" />Delete transaction
             </DropdownMenu.Item>
           </DropdownMenu.Content>
@@ -296,10 +296,10 @@ const TransactionsList = ({ filters = {}, periodLabel = "All-time" }) => {
 
   return (
     <section aria-labelledby="recent-transactions-title">
-      <Card className="rounded-2xl bg-white py-5 ring-slate-200">
+      <Card className="rounded-2xl bg-card py-5 ring-border">
         <CardHeader className="px-5">
-          <h2 id="recent-transactions-title" className="text-lg font-semibold text-slate-900">Recent transactions</h2>
-          <p className="text-sm text-slate-500">{periodLabel} activity · Amounts in USD</p>
+          <h2 id="recent-transactions-title" className="text-lg font-semibold text-foreground">Recent transactions</h2>
+          <p className="text-sm text-muted-foreground">{periodLabel} activity · Amounts in USD</p>
         </CardHeader>
         <CardContent className="px-5" aria-busy={isFetching}>
           <TransactionFilters searchTerm={searchTerm} selectedType={selectedType} onSearchChange={setSearchTerm} onTypeChange={setSelectedType} />
@@ -307,19 +307,19 @@ const TransactionsList = ({ filters = {}, periodLabel = "All-time" }) => {
             <TransactionListSkeleton />
           ) : isError ? (
             <div className="space-y-3 py-6">
-              <p role="alert" className="text-sm text-red-600">{error?.data?.message || "Failed to load transactions."}</p>
+              <p role="alert" className="text-sm text-destructive">{error?.data?.message || "Failed to load transactions."}</p>
               <Button variant="outline" onClick={refetch}>Retry transactions</Button>
             </div>
           ) : !transactions.length ? (
             <div className="py-10 text-center">
-              <Receipt className="mx-auto mb-4 h-8 w-8 text-slate-400" aria-hidden="true" />
-              <p className="font-medium text-slate-900">{hasActiveFilters ? "No matching transactions" : "No transactions in this period"}</p>
-              <p className="mt-2 text-sm text-slate-500">{hasActiveFilters ? "Try changing your search, type filter, or date range." : `Add your first expense or income for ${periodLabel.toLowerCase()}.`}</p>
-              {!hasActiveFilters && <Button onClick={() => navigate("/add-transaction")} className="mt-5 h-10 rounded-xl bg-teal-700 px-4 hover:bg-teal-800"><Plus className="h-4 w-4" aria-hidden="true" />Add transaction</Button>}
+              <Receipt className="mx-auto mb-4 h-8 w-8 text-muted-foreground" aria-hidden="true" />
+              <p className="font-medium text-foreground">{hasActiveFilters ? "No matching transactions" : "No transactions in this period"}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{hasActiveFilters ? "Try changing your search, type filter, or date range." : `Add your first expense or income for ${periodLabel.toLowerCase()}.`}</p>
+              {!hasActiveFilters && <Button onClick={() => navigate("/add-transaction")} className="mt-5 h-10 rounded-xl bg-primary px-4 hover:bg-primary/90"><Plus className="h-4 w-4" aria-hidden="true" />Add transaction</Button>}
             </div>
           ) : (
             <>
-              <ul aria-label="Transactions" className="divide-y divide-slate-100">
+              <ul aria-label="Transactions" className="divide-y divide-border/60">
                 {transactions.map((transaction) => <TransactionItem key={transaction._id} transaction={transaction} onDelete={setTransactionToDelete} isDeleting={isDeleting} />)}
               </ul>
               <PaginationControls page={page} pages={pages} onPageChange={setPage} />

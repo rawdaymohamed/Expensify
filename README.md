@@ -8,6 +8,7 @@
 - **Transaction Management:** Full CRUD (Create, Read, Update, Delete) capabilities for your daily transactions.
 - **Smart Dashboard:** Real-time calculation of total income, total expenses, and current balance.
 - **Mobile-First Design:** A highly responsive, clean, and modern UI optimized for smaller screens.
+- **Appearance Preferences:** Choose Light, Dark, or System from any page. The browser remembers your choice, and shared colors keep forms, charts, menus, dialogs, and notifications consistent.
 
 ## 🛠️ Tech Stack
 

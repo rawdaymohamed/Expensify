@@ -54,23 +54,23 @@ const DailySpendingPlot = ({ data }) => {
     <>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-slate-500">Total spent · USD</p>
-          <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">{currency.format(data.totalExpense)}</p>
+          <p className="text-xs font-medium text-muted-foreground">Total spent · USD</p>
+          <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground">{currency.format(data.totalExpense)}</p>
         </div>
-        <div className="rounded-lg bg-slate-50 px-3 py-2 text-right" role="status" aria-live="polite" aria-atomic="true">
-          <p className="text-xs text-slate-500">{dateLabel(selected.date)}</p>
-          <p className="text-sm font-semibold text-slate-900">{currency.format(selected.totalAmount)} spent</p>
+        <div className="rounded-lg bg-muted/50 px-3 py-2 text-right" role="status" aria-live="polite" aria-atomic="true">
+          <p className="text-xs text-muted-foreground">{dateLabel(selected.date)}</p>
+          <p className="text-sm font-semibold text-foreground">{currency.format(selected.totalAmount)} spent</p>
         </div>
       </div>
 
       <div className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2">
-        <div className="flex h-48 flex-col justify-between py-3 text-right text-xs text-slate-500" aria-hidden="true">
+        <div className="flex h-48 flex-col justify-between py-3 text-right text-xs text-muted-foreground" aria-hidden="true">
           {[1, 0.75, 0.5, 0.25, 0].map((fraction) => <span key={fraction}>{axisCurrency.format(ceiling * fraction)}</span>)}
         </div>
         <svg
           viewBox="0 0 640 180"
           preserveAspectRatio="none"
-          className="h-48 w-full touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
+          className="h-48 w-full touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           role="slider"
           tabIndex={0}
           aria-label="Explore daily spending"
@@ -85,39 +85,39 @@ const DailySpendingPlot = ({ data }) => {
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0f766e" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#0f766e" stopOpacity="0.01" />
+              <stop offset="0%" stopColor="var(--chart-1)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--chart-1)" stopOpacity="0.01" />
             </linearGradient>
           </defs>
           {[0, 0.25, 0.5, 0.75, 1].map((fraction) => (
-            <line key={fraction} x1="8" x2="632" y1={y(ceiling * fraction)} y2={y(ceiling * fraction)} stroke="#e2e8f0" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+            <line key={fraction} x1="8" x2="632" y1={y(ceiling * fraction)} y2={y(ceiling * fraction)} stroke="var(--border)" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
           ))}
           <polygon points={`${x(0)},168 ${points} ${x(days.length - 1)},168`} fill={`url(#${gradientId})`} />
-          <polyline points={points} fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          <line x1={x(index)} x2={x(index)} y1="12" y2="168" stroke="#64748b" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
-          <ellipse cx={x(index)} cy={y(selected.totalAmount)} rx="4" ry="4" fill="#0f766e" stroke="white" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          <polyline points={points} fill="none" stroke="var(--chart-1)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <line x1={x(index)} x2={x(index)} y1="12" y2="168" stroke="var(--muted-foreground)" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+          <ellipse cx={x(index)} cy={y(selected.totalAmount)} rx="4" ry="4" fill="var(--chart-1)" stroke="var(--card)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </svg>
         <div />
-        <div className="mt-2 flex justify-between gap-2 text-xs text-slate-500" aria-hidden="true">
+        <div className="mt-2 flex justify-between gap-2 text-xs text-muted-foreground" aria-hidden="true">
           {tickIndexes.map((i) => <span key={i}>{shortDate(days[i].date)}</span>)}
         </div>
       </div>
 
-      <p id={descriptionId} className="mt-4 text-xs text-slate-500">
+      <p id={descriptionId} className="mt-4 text-xs text-muted-foreground">
         Hover, tap, or use arrow keys to explore each day. Days without recorded expenses show $0.
       </p>
       <Button type="button" variant="ghost" size="sm" className="mt-2" aria-expanded={showTable} aria-controls={tableId} onClick={() => setShowTable(!showTable)}>
         {showTable ? "Hide daily totals" : "View daily totals"}
       </Button>
-      <div id={tableId} hidden={!showTable} className="mt-3 max-h-64 overflow-auto rounded-lg border border-slate-200">
+      <div id={tableId} hidden={!showTable} className="mt-3 max-h-64 overflow-auto rounded-lg border border-border">
         {showTable && (
           <table className="w-full text-sm">
             <caption className="sr-only">Daily spending in USD</caption>
-            <thead className="sticky top-0 bg-slate-50 text-left text-slate-600">
+            <thead className="sticky top-0 bg-muted/50 text-left text-muted-foreground">
               <tr><th scope="col" className="px-4 py-2">Date</th><th scope="col" className="px-4 py-2 text-right">Expenses</th></tr>
             </thead>
             <tbody>
-              {days.map((day) => <tr key={day.date} className="border-t border-slate-100"><th scope="row" className="px-4 py-2 text-left font-normal">{dateLabel(day.date)}</th><td className="px-4 py-2 text-right tabular-nums">{currency.format(day.totalAmount)}</td></tr>)}
+              {days.map((day) => <tr key={day.date} className="border-t border-border/60"><th scope="row" className="px-4 py-2 text-left font-normal">{dateLabel(day.date)}</th><td className="px-4 py-2 text-right tabular-nums">{currency.format(day.totalAmount)}</td></tr>)}
             </tbody>
           </table>
         )}
@@ -132,19 +132,19 @@ const DailySpendingChart = ({ filters, periodLabel = "All-time" }) => {
   const hasSpending = currentData?.dailySpending?.length > 0 && currentData.totalExpense > 0;
 
   return (
-    <Card className="min-w-0 rounded-2xl bg-white py-5 ring-slate-200" aria-labelledby={titleId}>
+    <Card className="min-w-0 rounded-2xl bg-card py-5 ring-border" aria-labelledby={titleId}>
       <CardHeader>
-        <CardTitle id={titleId} className="flex items-center gap-2 text-lg"><ChartLine className="h-4 w-4 text-teal-700" aria-hidden="true" />Daily spending</CardTitle>
-        <p className="text-sm text-slate-500">{periodLabel} expenses, one day at a time.</p>
-        {hasSpending && <p className="text-xs text-slate-500">{dateLabel(currentData.startDate)} – {dateLabel(currentData.endDate)} · USD</p>}
+        <CardTitle id={titleId} className="flex items-center gap-2 text-lg"><ChartLine className="h-4 w-4 text-primary" aria-hidden="true" />Daily spending</CardTitle>
+        <p className="text-sm text-muted-foreground">{periodLabel} expenses, one day at a time.</p>
+        {hasSpending && <p className="text-xs text-muted-foreground">{dateLabel(currentData.startDate)} – {dateLabel(currentData.endDate)} · USD</p>}
       </CardHeader>
       <CardContent aria-busy={isFetching}>
         {isFetching && !currentData ? (
-          <div role="status" aria-label="Loading daily spending" className="h-64 animate-pulse rounded-lg bg-slate-100" />
+          <div role="status" aria-label="Loading daily spending" className="h-64 animate-pulse rounded-lg bg-muted" />
         ) : isError ? (
-          <div className="space-y-3"><p role="alert" className="text-sm text-red-600">Could not load daily spending.</p><Button type="button" variant="outline" size="sm" onClick={refetch}>Retry</Button></div>
+          <div className="space-y-3"><p role="alert" className="text-sm text-destructive">Could not load daily spending.</p><Button type="button" variant="outline" size="sm" onClick={refetch}>Retry</Button></div>
         ) : !hasSpending ? (
-          <div className="py-10 text-center"><ChartLine className="mx-auto mb-3 h-8 w-8 text-slate-400" aria-hidden="true" /><p className="font-medium text-slate-900">No expenses in this period</p><p className="mt-2 text-sm text-slate-500">Add an expense or choose another date range to see your daily spending.</p></div>
+          <div className="py-10 text-center"><ChartLine className="mx-auto mb-3 h-8 w-8 text-muted-foreground" aria-hidden="true" /><p className="font-medium text-foreground">No expenses in this period</p><p className="mt-2 text-sm text-muted-foreground">Add an expense or choose another date range to see your daily spending.</p></div>
         ) : (
           <DailySpendingPlot key={`${currentData.startDate}:${currentData.endDate}`} data={currentData} />
         )}

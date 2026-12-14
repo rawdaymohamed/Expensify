@@ -5,6 +5,7 @@ import { DropdownMenu } from "radix-ui";
 import { ChevronDown, LogOut, Plus, Wallet } from "lucide-react";
 import { signedOut } from "../features/auth/authSlice.js";
 import { Button } from "@/components/ui/button";
+import ThemeSelector from "@/components/ThemeSelector";
 import TransactionsList from "@/components/TransactionsList";
 import TransactionSummary from "@/components/TransactionSummary";
 import DailySpendingChart from "@/components/DailySpendingChart";
@@ -29,49 +30,52 @@ const Home = () => {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-10">
-        <header className="mb-8 flex items-center justify-between border-b border-slate-200 pb-5">
+        <header className="mb-8 flex items-center justify-between border-b border-border pb-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <Wallet className="h-5 w-5" aria-hidden="true" />
             </div>
-            <span className="text-lg font-semibold tracking-tight text-slate-950">Expensify</span>
+            <span className="text-lg font-semibold tracking-tight text-foreground">Expensify</span>
           </div>
+          <div className="flex items-center gap-2">
+            <ThemeSelector />
           <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
               <Button variant="ghost" className="h-11 gap-2 rounded-xl px-2" aria-label="Account menu">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-sm font-semibold text-teal-800" aria-hidden="true">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-semibold text-primary" aria-hidden="true">
                   {name.charAt(0).toUpperCase()}
                 </span>
-                <span className="hidden max-w-40 truncate text-slate-700 sm:inline">{name}</span>
-                <ChevronDown className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                <span className="hidden max-w-40 truncate text-foreground sm:inline">{name}</span>
+                <ChevronDown className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               </Button>
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
-              <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-48 rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
-                <DropdownMenu.Label className="max-w-64 truncate px-3 py-2 text-xs text-slate-500">{name}</DropdownMenu.Label>
-                <DropdownMenu.Item onSelect={handleLogout} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-slate-700 outline-none data-highlighted:bg-slate-100">
+              <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-48 rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-lg">
+                <DropdownMenu.Label className="max-w-64 truncate px-3 py-2 text-xs text-muted-foreground">{name}</DropdownMenu.Label>
+                <DropdownMenu.Item onSelect={handleLogout} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-foreground outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground">
                   <LogOut className="h-4 w-4" aria-hidden="true" />Log out
                 </DropdownMenu.Item>
               </DropdownMenu.Content>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
+          </div>
         </header>
 
         <section className="mb-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-end" aria-labelledby="dashboard-title">
           <div>
-            <h1 id="dashboard-title" className="text-3xl font-semibold tracking-tight text-slate-950">Overview</h1>
-            <p className="mt-2 text-sm text-slate-500">Your income, spending, and recent activity in one place.</p>
+            <h1 id="dashboard-title" className="text-3xl font-semibold tracking-tight text-foreground">Overview</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Your income, spending, and recent activity in one place.</p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
             <div className="space-y-1.5">
-              <label htmlFor="dashboard-period" className="block text-xs font-medium text-slate-500">Date range</label>
-              <select id="dashboard-period" value={selectedPeriod} onChange={(event) => setSelectedPeriod(event.target.value)} className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+              <label htmlFor="dashboard-period" className="block text-xs font-medium text-muted-foreground">Date range</label>
+              <select id="dashboard-period" value={selectedPeriod} onChange={(event) => setSelectedPeriod(event.target.value)} className="h-11 rounded-xl border border-input bg-card px-3 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {periodOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </div>
-            <Button onClick={() => navigate("/add-transaction")} className="hidden h-11 gap-2 rounded-xl bg-teal-700 px-4 text-white hover:bg-teal-800 md:inline-flex">
+            <Button onClick={() => navigate("/add-transaction")} className="hidden h-11 gap-2 rounded-xl bg-primary px-4 text-primary-foreground hover:bg-primary/90 md:inline-flex">
               <Plus className="h-4 w-4" aria-hidden="true" />Add transaction
             </Button>
           </div>
@@ -87,7 +91,7 @@ const Home = () => {
         </div>
       </div>
 
-      <Button onClick={() => navigate("/add-transaction")} size="icon" className="fixed bottom-6 right-4 z-40 h-14 w-14 rounded-full bg-teal-700 text-white shadow-lg hover:bg-teal-800 md:hidden" aria-label="Add transaction">
+      <Button onClick={() => navigate("/add-transaction")} size="icon" className="fixed bottom-6 right-4 z-40 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 md:hidden" aria-label="Add transaction">
         <Plus className="h-6 w-6" aria-hidden="true" />
       </Button>
     </main>

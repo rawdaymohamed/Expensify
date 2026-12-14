@@ -92,7 +92,7 @@ const Register = () => {
             {...register("name")}
           />
           {errors.name && (
-            <p id={nameErrorId} className="text-sm text-red-500">
+            <p id={nameErrorId} className="text-sm text-destructive">
               {errors.name.message}
             </p>
           )}
@@ -111,7 +111,7 @@ const Register = () => {
             {...register("email")}
           />
           {errors.email && (
-            <p id={emailErrorId} className="text-sm text-red-500">
+            <p id={emailErrorId} className="text-sm text-destructive">
               {errors.email.message}
             </p>
           )}
@@ -136,20 +136,20 @@ const Register = () => {
             Use at least 6 characters.
           </p>
           {errors.password && (
-            <p id={passwordErrorId} className="text-sm text-red-500">
+            <p id={passwordErrorId} className="text-sm text-destructive">
               {errors.password.message}
             </p>
           )}
         </div>
 
-        <p id={reassuranceId} className="text-xs text-slate-500">
+        <p id={reassuranceId} className="text-xs text-muted-foreground">
           Your transactions stay in your account.
         </p>
 
         {error && (
           <div
             id={formErrorId}
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="rounded-lg border border-destructive/20 bg-destructive-muted px-3 py-2 text-sm text-destructive"
             role="alert"
           >
             {error?.data?.message ||
